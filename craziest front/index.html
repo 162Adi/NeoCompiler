@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoCompiler: Smarter code with AI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Monaco Editor -->
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><span class="brand-name">NeoCompiler</span><span class="brand-tagline">: Smarter code with AI</span></h1>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-section">
+                <div class="section-header">
+                    <span class="section-title">Code Editor</span>
+                    <div class="button-group">
+                        <button id="run-btn" class="btn btn-primary">
+                            <span class="btn-icon">▶</span> Run
+                        </button>
+                        <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                        <button id="example-btn" class="btn btn-secondary">Example</button>
+                    </div>
+                </div>
+                <div id="editor" class="monaco-editor"></div>
+                <!-- 3D Animated Bot -->
+                <div id="code-bot" class="code-bot">
+                    <div class="bot-container">
+                        <div class="bot-head">
+                            <div class="bot-face">
+                                <div class="bot-eye left-eye">
+                                    <div class="pupil"></div>
+                                </div>
+                                <div class="bot-eye right-eye">
+                                    <div class="pupil"></div>
+                                </div>
+                                <div class="bot-mouth"></div>
+                            </div>
+                            <div class="bot-antenna">
+                                <div class="antenna-top"></div>
+                            </div>
+                        </div>
+                        <div class="bot-body">
+                            <div class="bot-screen">
+                                <div class="screen-content">👁️</div>
+                            </div>
+                        </div>
+                        <div class="bot-arms">
+                            <div class="arm left-arm"></div>
+                            <div class="arm right-arm"></div>
+                        </div>
+                    </div>
+                    <div class="bot-shadow"></div>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <span class="section-title">Output</span>
+                </div>
+                <div id="output" class="output-content">
+                    <div class="welcome-message">
+                        <p>✨ Write your C++ code and click <strong>Run</strong> to compile and execute.</p>
+                        <div class="features-list">
+                            <span class="feature-tag">int, float, char, bool</span>
+                            <span class="feature-tag">arrays []</span>
+                            <span class="feature-tag">for & while loops</span>
+                            <span class="feature-tag">if statements</span>
+                            <span class="feature-tag">AI error explanations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples-section">
+            <div class="example-buttons">
+                <button class="example-btn" data-example="for-loop">For Loop</button>
+                <button class="example-btn" data-example="while-loop">While Loop</button>
+                <button class="example-btn" data-example="nested-loops">Nested</button>
+                <button class="example-btn" data-example="arrays">Arrays</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

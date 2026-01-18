@@ -1,0 +1,16 @@
+{
+    "name": "mini-cpp-compiler-backend",
+    "version": "1.0.0",
+    "description": "Backend for Mini C++ Compiler",
+    "scripts": {
+        "start": "python api/server.py",
+        "dev": "python api/server.py"
+    },
+    "keywords": [
+        "compiler",
+        "flask",
+        "python"
+    ],
+    "author": "",
+    "license": "MIT"
+}
