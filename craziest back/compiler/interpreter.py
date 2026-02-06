@@ -8,7 +8,7 @@ from .ast import (
     ASTNode, ProgramNode, MainFunctionNode, BlockNode,
     ForLoopNode, WhileLoopNode, IfNode, VariableDeclNode, AssignmentNode,
     BinaryOpNode, VariableNode, IntegerNode, FloatNode, CharNode, BooleanNode, CoutNode, NodeType,
-    ArrayDeclNode, ArrayAccessNode, ArrayAssignmentNode
+    ArrayDeclNode, ArrayAccessNode, ArrayAssignmentNode, StringNode
 )
 
 
@@ -202,6 +202,8 @@ class Interpreter:
             return node.value
         elif isinstance(node, BooleanNode):
             return node.value
+        elif isinstance(node, StringNode):
+            return node.value
         elif isinstance(node, BinaryOpNode):
             return self.evaluate_binary_op(node)
         elif isinstance(node, ArrayAccessNode):
@@ -215,7 +217,12 @@ class Interpreter:
         if isinstance(value, (int, float)):
             return value
         elif isinstance(value, str):
-            return ord(value)  # Convert char to ASCII value
+            if len(value) == 1:
+                return ord(value)  # Convert char to ASCII value
+            # For strings, we can't easily convert to number unless we want pointer logic (not implemented)
+            # Just return 0 to avoid crash, or raise error. 
+            # In C++, string + int is pointer arithmetic or undefined if literals.
+            return 0
         elif isinstance(value, bool):
             return 1 if value else 0
         return 0

@@ -315,9 +315,23 @@ class AIErrorExplainer:
             
             # Missing parenthesis
             if "expected '('" in message_lower:
+                # Determine context (if, for, while)
+                context_msg = "Conditions"
+                fix_msg = "keyword"
+                
+                lines = code_snippet.split('\n') if code_snippet else []
+                if line > 0 and line <= len(lines):
+                    line_content = lines[line-1]
+                    if "if" in line_content:
+                        context_msg = "'if' statement conditions"
+                        fix_msg = "'if' keyword"
+                    elif "for" in line_content or "while" in line_content:
+                        context_msg = "Loop conditions"
+                        fix_msg = "'for' or 'while' keyword"
+                
                 return {
-                    "message": f"Missing opening parenthesis '(' on line {line}. Loop conditions need parentheses.",
-                    "fix": f"Add '(' after 'for' or 'while' keyword on line {line}."
+                    "message": f"Missing opening parenthesis '(' on line {line}. {context_msg} need parentheses.",
+                    "fix": f"Add '(' after the {fix_msg} on line {line}."
                 }
             
             if "expected ')'" in message_lower:

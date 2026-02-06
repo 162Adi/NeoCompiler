@@ -8,7 +8,7 @@ from .ast import (
     ASTNode, ProgramNode, MainFunctionNode, BlockNode,
     ForLoopNode, WhileLoopNode, IfNode, VariableDeclNode, AssignmentNode,
     BinaryOpNode, VariableNode, IntegerNode, FloatNode, CharNode, BooleanNode, CoutNode, NodeType,
-    ArrayDeclNode, ArrayAccessNode, ArrayAssignmentNode
+    ArrayDeclNode, ArrayAccessNode, ArrayAssignmentNode, StringNode
 )
 
 
@@ -74,7 +74,7 @@ class SemanticAnalyzer:
         elif isinstance(node, VariableNode):
             # Standalone variable reference
             self.check_variable_initialized(node.name, node.line)
-        elif isinstance(node, (IntegerNode, FloatNode, CharNode, BooleanNode)):
+        elif isinstance(node, (IntegerNode, FloatNode, CharNode, BooleanNode, StringNode)):
             pass  # No analysis needed for literals
         elif isinstance(node, ArrayAccessNode):
             self.analyze_array_access(node)
@@ -209,7 +209,7 @@ class SemanticAnalyzer:
         """Analyze an expression."""
         if isinstance(node, VariableNode):
             self.check_variable_initialized(node.name, node.line)
-        elif isinstance(node, (IntegerNode, FloatNode, CharNode, BooleanNode)):
+        elif isinstance(node, (IntegerNode, FloatNode, CharNode, BooleanNode, StringNode)):
             pass  # No analysis needed for literals
         elif isinstance(node, BinaryOpNode):
             self.analyze_binary_op(node)

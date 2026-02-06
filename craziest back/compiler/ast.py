@@ -28,6 +28,7 @@ class NodeType(Enum):
     ARRAY_DECL = "ARRAY_DECL"
     ARRAY_ACCESS = "ARRAY_ACCESS"
     ARRAY_ASSIGNMENT = "ARRAY_ASSIGNMENT"
+    STRING = "STRING"
 
 
 class ASTNode:
@@ -207,6 +208,17 @@ class BooleanNode(ASTNode):
         return f"Boolean({self.value})"
 
 
+class StringNode(ASTNode):
+    """Node representing a string literal."""
+    
+    def __init__(self, value: str, line: int = 0):
+        super().__init__(NodeType.STRING, line)
+        self.value = value
+
+    def __repr__(self):
+        return f"String(\"{self.value}\")"
+
+
 class CoutNode(ASTNode):
     """Represents cout << variable;"""
     
@@ -256,4 +268,3 @@ class ArrayAssignmentNode(ASTNode):
     
     def __repr__(self):
         return f"ArrayAssignment({self.name}[{self.index}] = {self.value})"
-

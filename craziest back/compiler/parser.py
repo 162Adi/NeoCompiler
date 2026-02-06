@@ -9,8 +9,11 @@ from .ast import (
     ASTNode, ProgramNode, MainFunctionNode, BlockNode,
     ForLoopNode, WhileLoopNode, IfNode, VariableDeclNode, AssignmentNode,
     BinaryOpNode, VariableNode, IntegerNode, FloatNode, CharNode, BooleanNode, CoutNode, NodeType,
-    ArrayDeclNode, ArrayAccessNode, ArrayAssignmentNode
+    ArrayDeclNode, ArrayAccessNode, ArrayAssignmentNode, StringNode
 )
+
+
+
 
 
 class ParseError(Exception):
@@ -523,6 +526,9 @@ class Parser:
         elif token.type == TokenType.CHAR_LITERAL:
             self.advance()
             return CharNode(token.value, line=token.line)
+        elif token.type == TokenType.STRING_LITERAL:
+            self.advance()
+            return StringNode(token.value, line=token.line)
         elif token.type == TokenType.BOOLEAN_LITERAL:
             self.advance()
             bool_value = token.value.lower() == "true"

@@ -71,6 +71,7 @@ class TokenType(Enum):
     INTEGER = "INTEGER"
     FLOAT_LITERAL = "FLOAT_LITERAL"
     CHAR_LITERAL = "CHAR_LITERAL"
+    STRING_LITERAL = "STRING_LITERAL"
     BOOLEAN_LITERAL = "BOOLEAN_LITERAL"
     
     # Special
@@ -215,6 +216,34 @@ class Lexer:
             return char_value if char_value is not None else ''
         else:
             raise LexerError("Unterminated character literal - missing closing quote", self.line, self.column)
+
+    def read_string_literal(self) -> str:
+        """Read a string literal (e.g., "hello world")."""
+        if self.current_char() != '"':
+            raise LexerError("Expected double quote for string literal", self.line, self.column)
+        
+        self.advance()  # consume opening quote
+        string_value = ""
+        
+        while self.current_char() and self.current_char() != '"':
+            # Handle escape sequences
+            if self.current_char() == '\\':
+                self.advance()
+                if self.current_char():
+                    esc_char = self.current_char()
+                    self.advance()
+                    escape_map = {'n': '\n', 't': '\t', 'r': '\r', '\\': '\\', '"': '"'}
+                    string_value += escape_map.get(esc_char, esc_char)
+            else:
+                string_value += self.current_char()
+                self.advance()
+        
+        # Consume closing quote
+        if self.current_char() == '"':
+            self.advance()
+            return string_value
+        else:
+            raise LexerError("Unterminated string literal - missing closing quote", self.line, self.column)
     
     def read_identifier(self) -> str:
         """Read an identifier or keyword."""
@@ -360,6 +389,10 @@ class Lexer:
                 # Character literal
                 char_value = self.read_char_literal()
                 self.tokens.append(Token(TokenType.CHAR_LITERAL, char_value, start_line, start_col))
+            elif char == '"':
+                # String literal
+                string_value = self.read_string_literal()
+                self.tokens.append(Token(TokenType.STRING_LITERAL, string_value, start_line, start_col))
             elif char.isdigit():
                 # Could be integer or float
                 # Peek ahead to see if there's a decimal point
